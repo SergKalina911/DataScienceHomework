@@ -8713,18 +8713,19 @@ $$\hat{r}_{ui} = q_i^T p_u$$
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="9.-%D0%92%D0%B8%D1%81%D0%BD%D0%BE%D0%B2%D0%BA%D0%B8">9. Висновки<a class="anchor-link" href="#9.-%D0%92%D0%B8%D1%81%D0%BD%D0%BE%D0%B2%D0%BA%D0%B8">¶</a></h2><ol>
-<li><p>Ми завантажили датасет <strong>MovieLens 100k</strong> (<code>100 000</code> оцінок, <code>943</code> користувачі, <code>1682</code> фільми) за допомогою бібліотеки <strong>Surprise</strong>.</p>
-</li>
-<li><p>За допомогою <code>GridSearchCV</code> підібрано оптимальні гіперпараметри для <strong>SVD</strong>, <strong>NMF</strong> та <strong>SVD++</strong>.</p>
-</li>
-<li><p>Порівняння на 5-фолдовій крос-валідації показує:</p>
-<ul>
-<li>У проведеному експерименті найкращу точність за RMSE показав SVD (tuned) (RMSE = 0.9116, MAE = 0.7210) при часі навчання лише 3.93 сек. Алгоритм SVD++ показав трохи гірший RMSE (0.9179 у tuned-версії) та практично однаковий MAE (0.7208 у default-версії), але навчається значно довше (~2 хв). Отже, для цього датасету оптимальним вибором за співвідношенням точність/швидкість є SVD (tuned).</li>
+<li>Ми завантажили датасет <strong>MovieLens 100k</strong> (<code>100 000</code> оцінок, <code>943</code> користувачі, <code>1682</code> фільми) за допомогою бібліотеки <strong>Surprise</strong>.</li>
+<li>За допомогою <code>GridSearchCV</code> підібрано гіперпараметри для <strong>SVD</strong> (<code>cv=5</code>, найкращий RMSE = <code>0.9124</code>), <strong>NMF</strong> (<code>cv=3</code>, найкращий RMSE = <code>0.9512</code>) та <strong>SVD++</strong> (<code>cv=3</code>, найкращий RMSE = <code>0.9252</code>).</li>
+<li>Порівняння на 5-фолдовій крос-валідації (<code>comparison_df</code>) показує:<ul>
+<li>Найкращий <strong>RMSE</strong> показав <strong><code>SVD (tuned)</code></strong> (<code>0.9125</code>, <code>MAE = 0.7215</code>) при часі CV лише <strong><code>2.49 сек</code></strong>.</li>
+<li><strong><code>SVD++ (tuned)</code></strong> має трохи вищий RMSE (<code>0.9142</code>), але мінімально кращий MAE (<code>0.7208</code>, проти <code>0.7211</code> у <code>SVD++ (default)</code>), при цьому час CV становить <strong><code>219.7 сек</code></strong> (~3.7 хв; у <code>default</code> — <strong><code>109.5 сек</code></strong>, ~1.8 хв).</li>
+<li><strong><code>NMF (tuned)</code></strong> поступається за точністю (<code>RMSE = 0.9413</code>, <code>MAE = 0.7404</code>, час CV <code>4.15 сек</code>), але залишається швидкою інтерпретованою альтернативою.</li>
+<li>Отже, оптимальним вибором за співвідношенням точність/швидкість є <strong><code>SVD (tuned)</code></strong>.</li>
 </ul>
 </li>
-<li><p>При порівнянні балансу якості та швидкості варто враховувати дисперсію (std) між фолдами крос-валідації та різну глибину тюнінгу (cv=5 для SVD проти cv=3 для NMF та SVD++).</p>
-</li>
+<li>При порівнянні балансу якості та швидкості варто враховувати дисперсію (<code>std</code>) між фолдами крос-валідації (зафіксовану в базовій оцінці) та різну глибину тюнінгу (<code>cv=5</code> для <code>SVD</code> проти <code>cv=3</code> для <code>NMF</code> та <code>SVD++</code>).</li>
 </ol>
+<pre><code class="language-[cite:">[cite:
+</code></pre>
 </div>
 </div>
 </div>
